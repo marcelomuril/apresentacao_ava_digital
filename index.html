@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apresentação para Professores: Vantagens da Avaliação Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f6;
+        }
+        .slide-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-top: 4px solid #0077b6;
+        }
+        .slide-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #005a9c;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .slide-visual {
+            font-size: 4.5rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #0077b6;
+            animation: fadeIn 1s ease-in-out;
+        }
+        .slide-roteiro {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #4a4a4a;
+            text-align: center;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 1.5rem auto 0 auto;
+            height: 300px;
+        }
+        .gemini-output {
+            white-space: pre-wrap;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            min-height: 150px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #0077b6;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <main class="container mx-auto p-4 md:p-8 mt-8">
+
+        <section id="presentation-slides">
+            <h2 class="text-4xl font-bold text-center text-[#003459] mb-4">Uma Nova Forma de Avaliar</h2>
+            <p class="text-xl text-center text-gray-600 mb-12">Como a tecnologia pode facilitar nosso dia a dia.</p>
+
+            <!-- Slide 1 -->
+            <div class="slide-card">
+                <h3 class="slide-title">O Bem Mais Precioso: Nosso Tempo</h3>
+                <p class="slide-roteiro">O processo de avaliação tradicional consome horas valiosas. Vamos ver como a avaliação digital otimiza drasticamente cada etapa do processo.</p>
+                <div class="chart-container">
+                    <canvas id="timeSavingsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide-card">
+                <h3 class="slide-title">Vantagens Pedagógicas Claras</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center mt-4">
+                    <div>
+                        <div class="slide-visual text-4xl">📊</div>
+                        <h4 class="text-lg font-bold text-[#005a9c]">Dados Instantâneos</h4>
+                        <p class="text-gray-600">Identifique imediatamente as dificuldades da turma e de cada aluno, permitindo uma intervenção pedagógica muito mais rápida.</p>
+                    </div>
+                    <div>
+                        <div class="slide-visual text-4xl">🔄</div>
+                        <h4 class="text-lg font-bold text-[#005a9c]">Feedback Imediato</h4>
+                        <p class="text-gray-600">O aluno recebe a correção e o feedback no momento em que termina a prova, potencializando a aprendizagem.</p>
+                    </div>
+                    <div>
+                        <div class="slide-visual text-4xl">🤩</div>
+                        <h4 class="text-lg font-bold text-[#005a9c]">Maior Engajamento</h4>
+                        <p class="text-gray-600">Formatos interativos e gamificados, como no **Quizizz**, transformam a avaliação em um momento de aprendizado mais leve e divertido.</p>
+                    </div>
+                </div>
+                <p class="text-center text-gray-500 mt-8">Ferramentas como **Google Forms** e **Quizizz** são nossas principais aliadas neste processo.</p>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="slide-card">
+                 <h3 class="slide-title">Economia e Sustentabilidade</h3>
+                 <p class="slide-roteiro">Além de otimizar o tempo, a avaliação digital reduz significativamente os custos com materiais e o impacto ambiental da escola.</p>
+                 <div class="chart-container">
+                    <canvas id="costSavingsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Slide 4: Gemini Features -->
+            <div class="slide-card">
+                <h3 class="slide-title">Demonstração Prática com IA ✨</h3>
+                <p class="slide-roteiro mb-6">A Inteligência Artificial pode ser uma poderosa assistente no nosso planejamento. Vamos experimentar duas ferramentas práticas:</p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Question Generator -->
+                    <div>
+                        <h4 class="text-lg font-bold text-center text-[#005a9c] mb-2">1. Gerador de Questões</h4>
+                        <input type="text" id="question-topic" placeholder="Digite um tópico (ex: Ciclo da Água)" class="w-full p-2 border border-gray-300 rounded-md mb-2">
+                        <button id="generate-questions-btn" class="w-full bg-[#0077b6] text-white font-bold py-2 px-4 rounded-md hover:bg-[#005a9c] transition duration-300">
+                            ✨ Gerar Perguntas
+                        </button>
+                        <div id="questions-output" class="gemini-output">Aguardando tópico...</div>
+                    </div>
+                    <!-- Feedback Assistant -->
+                    <div>
+                        <h4 class="text-lg font-bold text-center text-[#005a9c] mb-2">2. Assistente de Feedback</h4>
+                        <input type="text" id="feedback-context" placeholder="Descreva o desempenho do aluno" class="w-full p-2 border border-gray-300 rounded-md mb-2">
+                        <button id="generate-feedback-btn" class="w-full bg-[#0077b6] text-white font-bold py-2 px-4 rounded-md hover:bg-[#005a9c] transition duration-300">
+                           ✨ Gerar Feedback
+                        </button>
+                        <div id="feedback-output" class="gemini-output">Aguardando descrição...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5 -->
+            <div class="slide-card">
+                <h3 class="slide-title">Como Faremos Isso Juntos</h3>
+                <div class="slide-visual">🤝❤️</div>
+                <p class="slide-roteiro">"Sabemos que toda mudança gera dúvidas. Por isso, faremos isso em etapas. Teremos oficinas práticas, tutoriais em vídeo e um grupo de apoio. O objetivo é que todos se sintam seguros e confortáveis."</p>
+            </div>
+
+            <!-- Slide 6 -->
+            <div class="slide-card">
+                <h3 class="slide-title">Nosso Primeiro Passo Juntos</h3>
+                <div class="slide-visual">📝➡️</div>
+                <p class="slide-roteiro">"Para começar, nosso único 'dever de casa' será responder um formulário rápido para entendermos nossas necessidades. A partir daí, construiremos juntos essa jornada. Contamos com a colaboração de todos!"</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center mt-12 py-6 border-t border-gray-200">
+        <p class="text-gray-500">Projeto de Inovação Avaliativa</p>
+    </footer>
+
+    <script>
+        const commonOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                    labels: {
+                        font: { size: 12, family: "'Inter', sans-serif" }
+                    }
+                },
+                tooltip: {
+                    titleFont: { size: 14, family: "'Inter', sans-serif" },
+                    bodyFont: { size: 12, family: "'Inter', sans-serif" }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        font: { size: 12, family: "'Inter', sans-serif" }
+                    }
+                },
+                x: {
+                    ticks: {
+                        font: { size: 12, family: "'Inter', sans-serif" }
+                    }
+                }
+            }
+        };
+
+        const timeCtx = document.getElementById('timeSavingsChart').getContext('2d');
+        new Chart(timeCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Criação', 'Aplicação', 'Correção', 'Análise'],
+                datasets: [
+                    {
+                        label: 'Método Tradicional (Horas)',
+                        data: [2, 1, 8, 3],
+                        backgroundColor: '#90CAF9',
+                        borderColor: '#1E88E5',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Método Digital (Horas)',
+                        data: [1, 1, 0.1, 0.5],
+                        backgroundColor: '#0077b6',
+                        borderColor: '#005a9c',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                ...commonOptions,
+                plugins: {
+                    ...commonOptions.plugins,
+                    title: {
+                        display: true,
+                        text: 'Tempo Gasto por Etapa Avaliativa (Estimativa)',
+                        font: { size: 14 }
+                    }
+                }
+            }
+        });
+
+        const costCtx = document.getElementById('costSavingsChart').getContext('2d');
+        new Chart(costCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Impressão e Cópias', 'Armazenamento Físico'],
+                datasets: [{
+                    label: 'Custo Anual Estimado (R$)',
+                    data: [15000, 200],
+                    backgroundColor: ['#0077b6', '#48cae4'],
+                    barPercentage: 0.5
+                }]
+            },
+            options: {
+                ...commonOptions,
+                indexAxis: 'y',
+                plugins: {
+                    ...commonOptions.plugins,
+                    legend: { display: false },
+                    title: {
+                        display: true,
+                        text: 'Redução de Custos com Materiais (Escola com 1200 alunos)',
+                        font: { size: 14 }
+                    }
+                }
+            }
+        });
+
+        // Gemini API Features
+        const questionsBtn = document.getElementById('generate-questions-btn');
+        const questionsOutput = document.getElementById('questions-output');
+        const questionsTopic = document.getElementById('question-topic');
+        
+        const feedbackBtn = document.getElementById('generate-feedback-btn');
+        const feedbackOutput = document.getElementById('feedback-output');
+        const feedbackContext = document.getElementById('feedback-context');
+
+        const apiKey = ""; 
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+        async function callGeminiAPI(prompt, outputElement, buttonElement) {
+            outputElement.innerHTML = '<div class="loader"></div>';
+            buttonElement.disabled = true;
+            
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }]
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API request failed with status ${response.status}`);
+                }
+
+                const result = await response.json();
+                
+                if (result.candidates && result.candidates[0]?.content?.parts?.[0]?.text) {
+                    const text = result.candidates[0].content.parts[0].text;
+                    outputElement.innerText = text;
+                } else {
+                    outputElement.innerText = 'Não foi possível obter uma resposta válida da IA. Verifique o console para mais detalhes.';
+                    console.error('Unexpected API response structure:', result);
+                }
+
+            } catch (error) {
+                console.error('Error calling Gemini API:', error);
+                outputElement.innerText = 'Ocorreu um erro ao tentar gerar o conteúdo. Por favor, tente novamente mais tarde.';
+            } finally {
+                buttonElement.disabled = false;
+            }
+        }
+
+        questionsBtn.addEventListener('click', () => {
+            const topic = questionsTopic.value;
+            if (!topic) {
+                questionsOutput.innerText = 'Por favor, insira um tópico.';
+                return;
+            }
+            const prompt = `Como um especialista em educação, crie 2 perguntas de múltipla escolha sobre o tema "${topic}". Para cada pergunta, forneça 4 alternativas (A, B, C, D) e indique a resposta correta no final. A linguagem deve ser clara e apropriada para alunos do ensino fundamental ou médio. Formate a saída de forma organizada.`;
+            callGeminiAPI(prompt, questionsOutput, questionsBtn);
+        });
+
+        feedbackBtn.addEventListener('click', () => {
+            const context = feedbackContext.value;
+            if (!context) {
+                feedbackOutput.innerText = 'Por favor, descreva o desempenho do aluno.';
+                return;
+            }
+            const prompt = `Aja como um professor experiente e atencioso. Escreva um feedback curto (2-3 frases), construtivo e encorajador para um aluno com o seguinte desempenho: "${context}". O feedback deve reconhecer um ponto positivo (se possível), apontar a área de melhoria de forma gentil e sugerir um próximo passo ou oferecer ajuda.`;
+            callGeminiAPI(prompt, feedbackOutput, feedbackBtn);
+        });
+
+    </script>
+
+</body>
+</html>
